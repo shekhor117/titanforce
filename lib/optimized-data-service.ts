@@ -17,6 +17,15 @@ interface CacheEntry<T> {
   channel?: RealtimeChannel
 }
 
+const REDIS_CACHED_TABLES = new Set([
+  'players',
+  'matches',
+  'news_items',
+  'partners',
+  'media_items',
+  'trophies',
+])
+
 class OptimizedDataService {
   private cache: Map<string, CacheEntry<any>> = new Map()
   private inFlight: Map<string, Promise<any[]>> = new Map()
@@ -116,6 +125,23 @@ class OptimizedDataService {
     const cached = this.cache.get(cacheKey)
 
     try {
+      if (REDIS_CACHED_TABLES.has(table)) {
+        try {
+          const params = new URLSearchParams({ options: JSON.stringify(options ?? {}) })
+          const response = await fetch(`/api/public-data/${encodeURIComponent(table)}?${params.toString()}`, {
+            cache: 'no-store',
+          })
+
+          if (response.ok) {
+            const data = this.normalizeRows<T>((await response.json()) as T[])
+            this.cache.set(cacheKey, { data, timestamp: Date.now() })
+            return data
+          }
+        } catch {
+          // Fall through to the existing Supabase client if the cache route is unavailable.
+        }
+      }
+
       // Supabase is the source of truth. Static JSON is only a fast fallback
       // when a table is unavailable or the network is temporarily offline.
       let query = this.supabase.from(table).select(options?.select || '*')
