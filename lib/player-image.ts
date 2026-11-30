@@ -21,6 +21,10 @@ export function resolvePlayerImageUrl(value: unknown): string {
 
   path = decodeURIComponent(path.replace(/^\/+/, "").replace(/^app-files\//, ""))
   path = path.replace(/^player image\//i, "")
-  if (!path.toLowerCase().startsWith("squad/") && !path.toLowerCase().includes("/squad/")) return ""
+  const pathSegments = path.split("/")
+  const imageFolder = pathSegments.findIndex((segment) =>
+    ["squad", "player-photos"].includes(segment.toLowerCase()),
+  )
+  if (imageFolder < 0 || imageFolder > 1 || imageFolder === pathSegments.length - 1) return ""
   return `/api/storage/player-image?path=${encodeURIComponent(path)}`
 }
