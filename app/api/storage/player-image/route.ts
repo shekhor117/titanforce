@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { createAdminClient } from "@/lib/supabase/server"
+import { serveCachedImage } from "@/lib/serve-cached-image"
 
 export async function GET(request: NextRequest) {
   const path = request.nextUrl.searchParams.get("path")?.trim() ?? ""
@@ -44,7 +45,5 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Player image unavailable" }, { status: 404 })
   }
 
-  return NextResponse.redirect(data.signedUrl, {
-    headers: { "Cache-Control": "public, max-age=240, stale-while-revalidate=60" },
-  })
+  return serveCachedImage(data.signedUrl)
 }

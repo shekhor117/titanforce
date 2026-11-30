@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { ImageOff } from "lucide-react"
 import { useState } from "react"
 
@@ -11,6 +12,7 @@ type ProductImageProps = {
 
 export function ProductImage({ src, alt, className = "" }: ProductImageProps) {
   const [failed, setFailed] = useState(!src)
+  const isStorageImage = src?.startsWith("/api/store/product-image?") ?? false
 
   if (failed) {
     return (
@@ -21,5 +23,16 @@ export function ProductImage({ src, alt, className = "" }: ProductImageProps) {
     )
   }
 
-  return <img src={src ?? ""} alt={alt} className={className} onError={() => setFailed(true)} />
+  return (
+    <Image
+      src={src ?? ""}
+      alt={alt}
+      width={1200}
+      height={1200}
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+      unoptimized={process.env.NODE_ENV !== "production" || !isStorageImage}
+      className={className}
+      onError={() => setFailed(true)}
+    />
+  )
 }

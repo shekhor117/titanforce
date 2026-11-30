@@ -4,6 +4,14 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
+    localPatterns: [
+      { pathname: '/api/storage/player-image' },
+      { pathname: '/api/store/product-image' },
+      { pathname: '/api/placeholder/**' },
+      { pathname: '/images/**' },
+      { pathname: '/logos/**' },
+      { pathname: '/placeholder.svg' },
+    ],
     remotePatterns: [
       {
         protocol: 'https',
