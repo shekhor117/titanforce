@@ -2,7 +2,7 @@
 
 import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, Edit } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { useLanguage } from '@/lib/language-context'
 import { useAdmin } from '@/lib/admin-context'
 import { PlayerProfileHero } from '@/components/player/player-profile-hero'
@@ -19,10 +19,9 @@ export default function PlayerProfile() {
   const params = useParams()
   const router = useRouter()
   const { language } = useLanguage()
-  const { admin, isInitialized } = useAdmin()
+  const { isInitialized } = useAdmin()
   const isBn = language === 'bn'
   const [mounted, setMounted] = useState(false)
-  const isAdmin = Boolean(admin)
   const [player, setPlayer] = useState<Player | null>(null)
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState('overview')
@@ -91,15 +90,6 @@ export default function PlayerProfile() {
             <span>{isBn ? 'পিছনে' : 'Back'}</span>
           </button>
           
-          {isAdmin && (
-            <Link
-              href={`/admin/players/${player.num}/edit`}
-              className="flex items-center gap-2 px-4 py-2 rounded bg-primary/20 text-primary text-sm font-semibold hover:bg-primary/30 transition"
-            >
-              <Edit className="w-4 h-4" />
-              <span>{isBn ? 'সম্পাদনা করুন' : 'Edit'}</span>
-            </Link>
-          )}
         </div>
       </div>
 
