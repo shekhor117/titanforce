@@ -43,6 +43,7 @@ function PlayerImage({ src, alt }: PlayerImageProps) {
       src={src}
       alt={alt}
       fill
+      unoptimized
       className="object-cover group-hover:scale-110 transition-transform duration-500"
       onError={() => setHasError(true)}
     />

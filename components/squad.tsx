@@ -143,6 +143,7 @@ export function Squad() {
                         src={photo}
                         alt={player.full_name}
                         fill
+                        unoptimized
                         className="object-cover object-top"
                         sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
                         onError={(event) => {

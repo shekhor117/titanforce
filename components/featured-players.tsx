@@ -141,6 +141,7 @@ export function FeaturedPlayers() {
                     src={resolvePlayerImageUrl(player.image_url)}
                       alt={player.name}
                       fill
+                      unoptimized
                       className="object-cover object-top group-hover/card:scale-110 transition-transform duration-300"
                       sizes="(max-width: 640px) 100vw, 320px"
                       onError={(event) => {
