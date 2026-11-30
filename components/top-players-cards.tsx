@@ -71,6 +71,7 @@ export function TopPlayersCards({ players, limit = 6 }: TopPlayersCardsProps) {
                     src={resolvePlayerImageUrl(player.image_url || player.photo)}
                     alt={player.name}
                     fill
+                    unoptimized
                     className="object-cover"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />

@@ -29,6 +29,7 @@ export function PlayerProfileHero({ player }: PlayerProfileHeroProps) {
                   src={imageUrl}
                   alt={player.full_name}
                   fill
+                  unoptimized
                   className="object-cover object-center"
                   sizes="(max-width: 640px) 192px, (max-width: 768px) 224px, (max-width: 1024px) 256px, 288px"
                   priority
